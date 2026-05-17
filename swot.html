@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SWOT | NeoMind</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+  <!-- LOGO -->
+<div class="logo">
+
+  <img
+    src="neo.png"
+    alt="Logo NeoMind"
+  >
+
+  <span>NeoMind</span>
+
+</div>
+
+  <nav class="menu">
+
+    <a href="index.html">Home</a>
+
+    <a class="active" href="swot.html">
+      <i class="fa-solid fa-chart-simple"></i>
+      SWOT
+    </a>
+
+   
+
+<a href="esg.html">
+      <i class="fa-solid fa-plug"></i>
+      ESG
+    </a>
+
+    
+
+    <a href="loja.html">
+      <i class="fa-solid fa-store"></i>
+      Loja
+    </a>
+
+    <a href="ia.html">
+      <i class="fa-solid fa-gauge"></i>
+      Dashboard
+    </a>
+
+  </nav>
+
+  <div class="icons">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <i class="fa-solid fa-bell"></i>
+  </div>
+
+</header>
+
+<!-- HERO -->
+<section class="hero-swot">
+
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+
+    <span>ANÁLISE ESTRATÉGICA</span>
+
+    <h1>Matriz SWOT Inteligente</h1>
+
+    <p>
+      Visualize forças, fraquezas, oportunidades e ameaças
+      da sua empresa em um sistema moderno e interativo.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- CONTAINER -->
+<section class="swot-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <h2>Filtros</h2>
+
+    <div class="search-box">
+
+      <i class="fa-solid fa-magnifying-glass"></i>
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Pesquisar..."
+      >
+
+    </div>
+
+    <button class="filter-btn active" data-filter="todos">
+      <i class="fa-solid fa-layer-group"></i>
+      Todos
+    </button>
+
+    <button class="filter-btn" data-filter="forcas">
+      <i class="fa-solid fa-shield-heart"></i>
+      Forças
+    </button>
+
+    <button class="filter-btn" data-filter="fraquezas">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      Fraquezas
+    </button>
+
+    <button class="filter-btn" data-filter="oportunidades">
+      <i class="fa-solid fa-rocket"></i>
+      Oportunidades
+    </button>
+
+    <button class="filter-btn" data-filter="ameacas">
+      <i class="fa-solid fa-skull-crossbones"></i>
+      Ameaças
+    </button>
+
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="swot-content">
+
+    <!-- FORÇAS -->
+    <div class="swot-box forcas">
+
+      <div class="title-swot">
+        <i class="fa-solid fa-shield-heart"></i>
+        <h2>Forças</h2>
+      </div>
+
+      <div class="cards" id="forcasContainer"></div>
+
+    </div>
+
+    <!-- FRAQUEZAS -->
+    <div class="swot-box fraquezas">
+
+      <div class="title-swot">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <h2>Fraquezas</h2>
+      </div>
+
+      <div class="cards" id="fraquezasContainer"></div>
+
+    </div>
+
+    <!-- OPORTUNIDADES -->
+    <div class="swot-box oportunidades">
+
+      <div class="title-swot">
+        <i class="fa-solid fa-rocket"></i>
+        <h2>Oportunidades</h2>
+      </div>
+
+      <div class="cards" id="oportunidadesContainer"></div>
+
+    </div>
+
+    <!-- AMEAÇAS -->
+    <div class="swot-box ameacas">
+
+      <div class="title-swot">
+        <i class="fa-solid fa-skull-crossbones"></i>
+        <h2>Ameaças</h2>
+      </div>
+
+      <div class="cards" id="ameacasContainer"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script src="js/swot.js"></script>
+<!-- ================= FOOTER PREMIUM ================= -->
+<footer class="footer">
+
+  <!-- EFEITOS -->
+  <div class="footer-glow glow-1"></div>
+  <div class="footer-glow glow-2"></div>
+
+  <!-- TOPO -->
+  <div class="footer-top">
+
+    <!-- MARCA -->
+    <div class="footer-brand">
+
+      <div class="footer-logo">
+
+        <img src="neo.png" alt="NeoMind">
+
+        <span>NeoMind</span>
+
+      </div>
+
+      <p>
+        Sistemas inteligentes, automações avançadas,
+        dashboards premium e soluções digitais
+        criadas para empresas modernas.
+      </p>
+
+      <!-- REDES -->
+      <div class="footer-socials">
+
+        <a href="#">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="#">
+          <i class="fa-brands fa-discord"></i>
+        </a>
+
+        <a href="#">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <a href="#">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- LINKS -->
+    <div class="footer-links">
+
+      <h3>Navegação</h3>
+
+      <a href="index.html">Home</a>
+      <a href="swot.html">SWOT</a>
+      <a href="esg.html">Esg</a>
+      <a href="loja.html">Loja</a>
+      <a href="sobre.html">Sobre Nós</a>
+
+    </div>
+
+    <!-- SISTEMAS -->
+    <div class="footer-links">
+
+      <h3>Sistemas</h3>
+
+      <a href="#">Dashboard IA</a>
+      <a href="#">Analytics Pro</a>
+      <a href="#">Infraestrutura Cloud</a>
+      <a href="#">Automação Premium</a>
+      <a href="#">NeoMind Shield</a>
+
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="footer-news">
+
+      <h3>Receba novidades</h3>
+
+      <p>
+        Entre para a comunidade NeoMind
+        e receba atualizações exclusivas.
+      </p>
+
+      <div class="newsletter-box">
+
+        <input
+        type="email"
+        placeholder="Seu e-mail"
+        >
+
+        <button>
+          Entrar
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- LINHA -->
+  <div class="footer-line"></div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+
+    <p>
+      © 2026 NeoMind Studio — Todos os direitos reservados.
+    </p>
+
+    <div class="payments">
+
+      <i class="fa-brands fa-pix"></i>
+      <i class="fa-brands fa-cc-visa"></i>
+      <i class="fa-brands fa-cc-mastercard"></i>
+      <i class="fa-brands fa-paypal"></i>
+
+    </div>
+
+  </div>
+
+</footer>
+</body>
+</html>

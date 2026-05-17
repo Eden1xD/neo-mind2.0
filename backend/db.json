@@ -1,0 +1,93 @@
+{
+   "usuarios": [
+    {
+      "id": 1,
+      "nome": "Mateus",
+      "email": "admin@loja.com",
+      "senha": "123456"
+    }
+  ],
+  "produtos": [
+    {
+      "id": 1777829213416,
+      "nome": "Nike tn",
+      "marca": "",
+      "preco": 123.23,
+      "precoFinal": 123.23,
+      "estoque": 11,
+      "imagem": "https://cdn.discordapp.com/attachments/1428758467895627977/1500547477399535646/OIP.jpg?ex=69f8d53d&is=69f783bd&hm=77f63fea38e5d5e3cff14368e2c935c2b0a3332242f2e22cfb39351487b264e4",
+      "imagens": [],
+      "categoria": "calcados",
+      "desconto": 0,
+      "selo": "novo",
+      "descricao": "",
+      "destaque": true,
+      "ativo": true,
+      "frete": false,
+      "sku": "SKU-AIMS1G",
+      "createdAt": "2026-05-03T17:26:53.416Z"
+    },
+    {
+      "id": 1777829260027,
+      "nome": "Nike tn",
+      "marca": "",
+      "preco": 123.23,
+      "precoFinal": 123.23,
+      "estoque": 11,
+      "imagem": "https://cdn.discordapp.com/attachments/1428758467895627977/1500547477399535646/OIP.jpg?ex=69f8d53d&is=69f783bd&hm=77f63fea38e5d5e3cff14368e2c935c2b0a3332242f2e22cfb39351487b264e4",
+      "imagens": [],
+      "categoria": "calcados",
+      "desconto": 0,
+      "selo": "novo",
+      "descricao": "",
+      "destaque": true,
+      "ativo": true,
+      "frete": false,
+      "sku": "SKU-TE9K94",
+      "createdAt": "2026-05-03T17:27:40.027Z"
+    },
+    {
+      "id": 1778161179324,
+      "nome": "Nike tn",
+      "marca": "Nike",
+      "preco": 123.23,
+      "precoFinal": 123.23,
+      "estoque": 12,
+      "imagem": "https://cdn.discordapp.com/attachments/1428758467895627977/1500547477399535646/OIP.jpg?ex=69f8d53d&is=69f783bd&hm=77f63fea38e5d5e3cff14368e2c935c2b0a3332242f2e22cfb39351487b264e4",
+      "imagens": [],
+      "categoria": "calcados",
+      "desconto": 0,
+      "selo": "novo",
+      "descricao": "",
+      "destaque": true,
+      "ativo": true,
+      "frete": false,
+      "sku": "SKU-F0B4EK",
+      "createdAt": "2026-05-07T13:39:39.324Z"
+    },
+    {
+      "id": 1778163070131,
+      "sku": "ML-762137",
+      "nome": "Nike tn",
+      "marca": "",
+      "descricao": "produto excelente se comprar vai se arrepenser mais so um pouco tambem",
+      "categoria": "masculino",
+      "preco": 123.23,
+      "desconto": 12,
+      "precoFinal": 108.44,
+      "estoque": 11,
+      "imagem": "https://cdn.discordapp.com/attachments/1428758467895627977/1500547477399535646/OIP.jpg?ex=69f8d53d&is=69f783bd&hm=77f63fea38e5d5e3cff14368e2c935c2b0a3332242f2e22cfb39351487b264e4",
+      "imagem2": "",
+      "imagem3": "",
+      "selo": "novo",
+      "destaque": true,
+      "ativo": true,
+      "frete": false,
+      "views": 0,
+      "vendas": 0,
+      "criadoEm": "2026-05-07T14:11:10.145Z"
+    }
+  ],
+  "pedidos": [],
+  "carrinhos": []
+}

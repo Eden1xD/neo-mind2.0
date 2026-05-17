@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Loja | NeoMind</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet"
+/>
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+  <div class="logo">
+    <img src="neo.png">
+    <span>NeoMind</span>
+  </div>
+
+  <nav class="menu">
+  <a href="index.html">
+      
+      Home
+    </a>
+
+
+    <a href="ia.html">
+      <i class="fa-solid fa-gauge"></i>
+      Dashboard
+    </a>
+
+    <a href="swot.html">
+      <i class="fa-solid fa-chart-simple"></i>
+      SWOT
+    </a>
+
+<a href="esg.html">
+      <i class="fa-solid fa-chart-simple"></i>
+      ESG
+    </a>
+
+    <a class="active" href="loja.html">
+      <i class="fa-solid fa-store"></i>
+      Loja
+    </a>
+
+    
+
+  </nav>
+  <div class="icons">
+
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+
+    <div class="cart">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>3</span>
+    </div>
+
+  </div>
+
+</header>
+
+<!-- HERO -->
+<section class="hero-loja">
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+
+    <div class="mini-badge">
+      <i class="fa-solid fa-fire"></i>
+      Loja Premium
+    </div>
+
+    <h1>
+      Loja Oficial<br>
+      <span>NeoMind</span>
+    </h1>
+
+    <p>
+      Sistemas profissionais, automações avançadas,
+      IA integrada e infraestrutura premium
+      para empresas modernas.
+    </p>
+
+    
+
+  </div>
+
+</section>
+
+<!-- TOP BAR -->
+<section class="top-bar">
+
+  <div class="top-card">
+    <i class="fa-solid fa-shield-halved"></i>
+    <div>
+      <h3>Pagamento Seguro</h3>
+      <p>PIX protegido e criptografado</p>
+    </div>
+  </div>
+
+  <div class="top-card">
+    <i class="fa-solid fa-bolt"></i>
+    <div>
+      <h3>Entrega Instantânea</h3>
+      <p>Liberação automática</p>
+    </div>
+  </div>
+
+  <div class="top-card">
+    <i class="fa-solid fa-headset"></i>
+    <div>
+      <h3>Suporte Premium</h3>
+      <p>24 horas por dia</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- PRODUTOS -->
+<section class="products">
+
+  <div class="title-area">
+
+    <span>PLANOS</span>
+
+    <h2>Sistemas Disponíveis</h2>
+
+    <p>
+      Escolha o plano ideal para sua empresa.
+    </p>
+
+  </div>
+
+  <div class="products-grid">
+
+    <!-- CARD -->
+    <div class="product-card popular">
+
+      <div class="popular-badge">
+        MAIS VENDIDO
+      </div>
+
+      <div class="product-icon">
+        <i class="fa-solid fa-rocket"></i>
+      </div>
+
+      <h3>NeoMind Pulse</h3>
+
+      <p class="desc">
+        Sistema completo com automações,
+        dashboard e IA integrada.
+      </p>
+
+      <div class="price">
+        <span>R$</span> 35,00
+      </div>
+
+      <ul>
+
+        <li>
+          <i class="fa-solid fa-check"></i>
+          Dashboard Inteligente
+        </li>
+
+        <li>
+          <i class="fa-solid fa-check"></i>
+          Automações Avançadas
+        </li>
+
+        <li>
+          <i class="fa-solid fa-check"></i>
+          IA Premium
+        </li>
+
+        <li>
+          <i class="fa-solid fa-check"></i>
+          Analytics Pro
+        </li>
+
+      </ul>
+
+      <button
+      onclick="initiatePurchase('NeoMind Pulse',3500)">
+        Comprar Agora
+      </button>
+
+    </div>
+
+    <!-- CARD -->
+    <div class="product-card">
+
+      <div class="product-icon blue">
+        <i class="fa-solid fa-server"></i>
+      </div>
+
+      <h3>NeoMind Cloud</h3>
+
+      <p class="desc">
+        Infraestrutura inteligente com
+        servidores otimizados.
+      </p>
+
+      <div class="price">
+        <span>R$</span> 59,90
+      </div>
+
+      <ul>
+
+        <li><i class="fa-solid fa-check"></i> Hospedagem Premium</li>
+        <li><i class="fa-solid fa-check"></i> Backup Automático</li>
+        <li><i class="fa-solid fa-check"></i> Segurança Militar</li>
+        <li><i class="fa-solid fa-check"></i> Alta Performance</li>
+
+      </ul>
+
+      <button
+      onclick="initiatePurchase('NeoMind Cloud',5990)">
+        Comprar Agora
+      </button>
+
+    </div>
+
+    <!-- CARD -->
+    <div class="product-card">
+
+      <div class="product-icon purple">
+        <i class="fa-solid fa-robot"></i>
+      </div>
+
+      <h3>NeoMind IA</h3>
+
+      <p class="desc">
+        Inteligência artificial integrada
+        para empresas modernas.
+      </p>
+
+      <div class="price">
+        <span>R$</span> 79,90
+      </div>
+
+      <ul>
+
+        <li><i class="fa-solid fa-check"></i> Chat IA</li>
+        <li><i class="fa-solid fa-check"></i> Geração Inteligente</li>
+        <li><i class="fa-solid fa-check"></i> Automação IA</li>
+        <li><i class="fa-solid fa-check"></i> API Integrada</li>
+
+      </ul>
+
+      <button
+      onclick="initiatePurchase('NeoMind IA',7990)">
+        Comprar Agora
+      </button>
+
+    </div>
+
+    <!-- CARD -->
+    <div class="product-card">
+
+      <div class="product-icon green">
+        <i class="fa-solid fa-chart-line"></i>
+      </div>
+
+      <h3>Analytics Pro</h3>
+
+      <p class="desc">
+        Relatórios inteligentes e métricas
+        em tempo real.
+      </p>
+
+      <div class="price">
+        <span>R$</span> 49,90
+      </div>
+
+      <ul>
+
+        <li><i class="fa-solid fa-check"></i> Relatórios Avançados</li>
+        <li><i class="fa-solid fa-check"></i> Dados em Tempo Real</li>
+        <li><i class="fa-solid fa-check"></i> Exportação</li>
+        <li><i class="fa-solid fa-check"></i> Dashboard Premium</li>
+
+      </ul>
+
+      <button
+      onclick="initiatePurchase('Analytics Pro',4990)">
+        Comprar Agora
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PAYMENT MODAL -->
+<div class="payment-modal" id="payment-modal">
+
+  <div class="payment-box">
+
+    <div class="close-modal"
+    onclick="closePaymentModal()">
+      <i class="fa-solid fa-xmark"></i>
+    </div>
+
+    <div class="payment-top">
+
+      <div class="pix-icon">
+        <i class="fa-brands fa-pix"></i>
+      </div>
+
+      <h2>Pagamento PIX</h2>
+
+      <p>
+        Escaneie o QR Code ou copie o código.
+      </p>
+
+    </div>
+
+    <div class="qr-area">
+
+      <div id="qr-loading" class="qr-loading">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+      </div>
+
+      <img
+      id="pix-qr-code"
+      class="pix-image"
+      src=""
+      />
+
+    </div>
+
+    <div class="copy-box">
+
+      <input
+      type="text"
+      id="pix-copypaste"
+      readonly
+      />
+
+      <button
+      class="copy-btn"
+      onclick="copyPixCode()">
+
+        <i class="fa-solid fa-copy"></i>
+
+      </button>
+
+    </div>
+
+    <div class="payment-status" id="payment-status">
+
+      <div class="status-dot"></div>
+
+      Aguardando pagamento...
+
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <span>1</span>
+        Abra o app do banco
+      </div>
+
+      <div class="step">
+        <span>2</span>
+        Escaneie o QR Code
+      </div>
+
+      <div class="step">
+        <span>3</span>
+        Aguarde confirmação automática
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="js/loja.js"></script>
+<!-- ================= FOOTER PREMIUM ================= -->
+<footer class="footer">
+
+  <!-- EFEITOS -->
+  <div class="footer-glow glow-1"></div>
+  <div class="footer-glow glow-2"></div>
+
+  <!-- TOPO -->
+  <div class="footer-top">
+
+    <!-- MARCA -->
+    <div class="footer-brand">
+
+      <div class="footer-logo">
+
+        <img src="neo.png" alt="NeoMind">
+
+        <span>NeoMind</span>
+
+      </div>
+
+      <p>
+        Sistemas inteligentes, automações avançadas,
+        dashboards premium e soluções digitais
+        criadas para empresas modernas.
+      </p>
+
+      <!-- REDES -->
+      <div class="footer-socials">
+
+        <a href="#">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="#">
+          <i class="fa-brands fa-discord"></i>
+        </a>
+
+        <a href="#">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <a href="#">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- LINKS -->
+    <div class="footer-links">
+
+      <h3>Navegação</h3>
+
+      <a href="index.html">Início</a>
+      <a href="swot.html">SWOT</a>
+      <a href="esg.html">Esg</a>
+      <a href="loja.html">Loja</a>
+      <a href="sobre.html">Sobre </a>
+
+    </div>
+
+    <!-- SISTEMAS -->
+    <div class="footer-links">
+
+      <h3>Sistemas</h3>
+
+      <a href="#">Dashboard IA</a>
+      <a href="#">Analytics Pro</a>
+      <a href="#">Infraestrutura Cloud</a>
+      <a href="#">Automação Premium</a>
+      <a href="#">NeoMind Shield</a>
+
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="footer-news">
+
+      <h3>Receba novidades</h3>
+
+      <p>
+        Entre para a comunidade NeoMind
+        e receba atualizações exclusivas.
+      </p>
+
+      <div class="newsletter-box">
+
+        <input
+        type="email"
+        placeholder="Seu e-mail"
+        >
+
+        <button>
+          Entrar
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- LINHA -->
+  <div class="footer-line"></div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+
+    <p>
+      © 2026 NeoMind Studio — Todos os direitos reservados.
+    </p>
+
+    <div class="payments">
+
+      <i class="fa-brands fa-pix"></i>
+      <i class="fa-brands fa-cc-visa"></i>
+      <i class="fa-brands fa-cc-mastercard"></i>
+      <i class="fa-brands fa-paypal"></i>
+
+    </div>
+
+  </div>
+
+</footer>
+</body>
+</html>

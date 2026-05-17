@@ -1,0 +1,332 @@
+/* ================= RESET ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* ================= BODY ================= */
+
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:#050505;
+
+  position:relative;
+}
+
+/* ================= FUNDO ================= */
+
+.bg{
+  position:absolute;
+  inset:0;
+
+  background:
+  linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)),
+  url("https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1920&auto=format&fit=crop");
+
+  background-size:cover;
+  background-position:center;
+
+  animation:bgZoom 15s ease infinite alternate;
+}
+
+/* ================= ANIMAÇÃO FUNDO ================= */
+
+@keyframes bgZoom{
+
+  from{
+    transform:scale(1);
+  }
+
+  to{
+    transform:scale(1.1);
+  }
+
+}
+
+/* ================= BLURS ================= */
+
+.blur{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+}
+
+.blur1{
+  width:300px;
+  height:300px;
+
+  background:#ffb400;
+
+  top:-80px;
+  left:-80px;
+
+  opacity:.25;
+}
+
+.blur2{
+  width:250px;
+  height:250px;
+
+  background:#ff7300;
+
+  bottom:-100px;
+  right:-80px;
+
+  opacity:.2;
+}
+
+/* ================= CONTAINER ================= */
+
+.login-container{
+  position:relative;
+  z-index:10;
+}
+
+/* ================= CARD ================= */
+
+.login-card{
+
+  width:420px;
+
+  padding:45px;
+
+  border-radius:30px;
+
+  background:rgba(20,20,20,.7);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  backdrop-filter:blur(18px);
+
+  box-shadow:
+  0 20px 60px rgba(0,0,0,.6);
+
+  animation:show .7s ease;
+}
+
+/* ================= SHOW ================= */
+
+@keyframes show{
+
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* ================= LOGO ================= */
+
+.logo{
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+
+  margin-bottom:30px;
+}
+
+.logo i{
+  font-size:35px;
+  color:#ffb400;
+}
+
+.logo h1{
+  color:white;
+  font-size:30px;
+}
+
+/* ================= TITULO ================= */
+
+.login-card h2{
+  text-align:center;
+  color:white;
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.login-card p{
+  text-align:center;
+  color:#999;
+  margin-bottom:35px;
+}
+
+/* ================= INPUT ================= */
+
+.input-box{
+  position:relative;
+  margin-bottom:22px;
+}
+
+.input-box input{
+
+  width:100%;
+
+  padding:17px 18px 17px 50px;
+
+  border:none;
+  outline:none;
+
+  border-radius:14px;
+
+  background:#111;
+
+  color:white;
+
+  font-size:15px;
+
+  transition:.3s;
+}
+
+/* ================= INPUT FOCUS ================= */
+
+.input-box input:focus{
+
+  border:1px solid #ffb400;
+
+  box-shadow:
+  0 0 20px rgba(255,180,0,.25);
+
+  transform:translateY(-2px);
+}
+
+/* ================= ICON ================= */
+
+.input-box i{
+
+  position:absolute;
+
+  left:18px;
+  top:50%;
+
+  transform:translateY(-50%);
+
+  color:#ffb400;
+}
+
+/* ================= OPTIONS ================= */
+
+.options{
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-bottom:25px;
+
+  font-size:13px;
+  color:#aaa;
+}
+
+.options a{
+  color:#ffb400;
+  text-decoration:none;
+}
+
+/* ================= BOTÃO ================= */
+
+.login-btn{
+
+  width:100%;
+
+  padding:16px;
+
+  border:none;
+
+  border-radius:14px;
+
+  background:
+  linear-gradient(135deg,#ffb400,#ff8400);
+
+  color:black;
+
+  font-size:16px;
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:.35s;
+
+  position:relative;
+  overflow:hidden;
+}
+
+/* ================= EFEITO BOTÃO ================= */
+
+.login-btn:hover{
+
+  transform:translateY(-5px);
+
+  box-shadow:
+  0 20px 40px rgba(255,180,0,.3);
+}
+
+.login-btn::before{
+
+  content:"";
+
+  position:absolute;
+
+  width:120px;
+  height:220%;
+
+  background:rgba(255,255,255,.3);
+
+  top:-50%;
+  left:-140px;
+
+  transform:rotate(25deg);
+
+  transition:.7s;
+}
+
+.login-btn:hover::before{
+  left:120%;
+}
+
+/* ================= FOOTER ================= */
+
+.footer-login{
+
+  margin-top:25px;
+
+  text-align:center;
+
+  color:#888;
+
+  font-size:14px;
+}
+
+.footer-login a{
+
+  color:#ffb400;
+
+  text-decoration:none;
+}
+
+/* ================= RESPONSIVO ================= */
+
+@media(max-width:500px){
+
+  .login-card{
+
+    width:92%;
+    padding:35px 25px;
+  }
+
+}

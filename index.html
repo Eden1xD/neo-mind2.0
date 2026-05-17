@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NeoMind - Tecnologia Empresarial Inteligente</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ICONS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+
+  <!-- LOGO -->
+<div class="logo">
+
+  <img
+    src="neo.png"
+    alt="Logo NeoMind"
+  >
+
+  <span>NeoMind</span>
+
+</div>
+
+  <nav class="menu">
+
+    <a href="swot.html">
+      <i class="fa-solid fa-chart-simple"></i>
+      Swot
+    </a>
+
+
+    <a href="esg.html">
+      <i class="fa-solid fa-earth-americas"></i>
+      ESG 
+    </a>
+
+    <a href="ia.html">
+      <i class="fa-solid fa-gauge"></i>
+      Dashboard
+    </a>
+
+    <a href="loja.html">
+      <i class="fa-solid fa-store"></i>
+      Loja
+    </a>
+
+    <a href="sobre.html">
+      <i class="fa-solid fa-info-circle"></i>
+      Sobre 
+    </a>
+
+  </nav>
+
+  <div class="icons">
+
+    <i class="fa-solid fa-magnifying-glass" id="btnSearch"></i>
+
+    <div class="cary-box">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span id="cartCount">0</span>
+    </div>
+
+    <i class="fa-solid fa-user" id="btnUser"></i>
+
+  </div>
+
+</header>
+
+<!-- ================= SEARCH ================= -->
+<div class="search-box" id="searchBox">
+
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Buscar produto..."
+  >
+
+</div>
+
+<!-- ================= USER MENU ================= -->
+<div class="user-enu" id="userMenu">
+
+  
+
+<p id="userNome"></p>
+
+<p id="logoutBtn">
+  Sair
+</p>
+
+</div>
+
+<!-- ================= HERO PREMIUM ================= -->
+<section class="hero">
+
+  <!-- LEFT -->
+  <div class="hero-left">
+
+    <div class="hero-content">
+
+      <span class="hero-mini">
+        TECNOLOGIA • IA • SISTEMAS
+      </span>
+
+      <h1>
+        O FUTURO DA<br>
+        <span>INOVAÇÃO DIGITAL</span>
+      </h1>
+
+      <p>
+        Sistemas modernos, inteligência artificial
+        e automações criadas para empresas que
+        desejam crescer com performance real.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="loja.html">
+        <button class="btn-primary">
+          Explorar Loja
+        </button>
+        </a>
+
+        <a href="esg.html">
+          <button class="btn-secondary">
+            Matrizes ESG
+          </button>
+        </a>
+
+      </div>
+
+      <!-- STATS -->
+      <div class="hero-stats">
+
+        <div class="stat-box">
+
+          <h3>+5K</h3>
+
+          <p>Empresas</p>
+
+        </div>
+
+        <div class="stat-box">
+
+          <h3>98%</h3>
+
+          <p>Satisfação</p>
+
+        </div>
+
+        <div class="stat-box">
+
+          <h3>24/7</h3>
+
+          <p>Suporte IA</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="hero-right">
+
+    <img
+      src="IA.jpg"
+      alt="NeoMind"
+    >
+
+    <div class="hero-overlay"></div>
+
+    <!-- CARD PROMO -->
+    <div class="hero-sale-card">
+
+      <span class="sale-mini">
+        OFERTA EXCLUSIVA
+      </span>
+
+      <h2>30% OFF</h2>
+
+      <p>
+        Desconto especial em soluções
+        inteligentes e sistemas premium.
+      </p>
+
+      <button>
+        Comprar Agora
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" class="modal"></div>
+
+<!-- ================= LOADING ================= -->
+<div id="loading" class="loading">
+
+  <div class="loader"></div>
+
+</div>
+
+<!-- ================= MAIN JS ================= -->
+<script>
+
+const API = "http://localhost:3000/produtos";
+
+/* ================= STATE ================= */
+let produtosGlobal = [];
+
+let carrinho =
+  JSON.parse(localStorage.getItem("carrinho")) || [];
+
+/* ================= ELEMENTOS ================= */
+const modal = document.getElementById("modal");
+
+const searchInput =
+  document.getElementById("searchInput");
+
+const loading =
+  document.getElementById("loading");
+
+const searchBox =
+  document.getElementById("searchBox");
+
+const userMenu =
+  document.getElementById("userMenu");
+
+/* ================= HEADER BUTTONS ================= */
+document.getElementById("btnSearch").onclick = () => {
+
+  searchBox.classList.toggle("active");
+
+  userMenu.classList.remove("active");
+
+};
+
+document.getElementById("btnUser").onclick = () => {
+
+  userMenu.classList.toggle("active");
+
+  searchBox.classList.remove("active");
+
+};
+
+/* ================= FECHAR FORA ================= */
+document.addEventListener("click", e => {
+
+  if (
+    !e.target.closest("#btnSearch") &&
+    !e.target.closest("#searchBox")
+  ) {
+    searchBox.classList.remove("active");
+  }
+
+  if (
+    !e.target.closest("#btnUser") &&
+    !e.target.closest("#userMenu")
+  ) {
+    userMenu.classList.remove("active");
+  }
+
+});
+
+/* ================= UTIL ================= */
+function formatarPreco(valor) {
+
+  return Number(valor)
+    .toFixed(2)
+    .replace(".", ",");
+
+}
+
+/* ================= CARRINHO ================= */
+function salvarCarrinho() {
+
+  localStorage.setItem(
+    "carrinho",
+    JSON.stringify(carrinho)
+  );
+
+}
+
+function atualizarBadge() {
+
+  const total =
+    carrinho.reduce((acc, item) => acc + item.qtd, 0);
+
+  document.getElementById("cartCount").innerText = total;
+
+}
+
+function adicionarCarrinho(id) {
+
+  const item =
+    carrinho.find(p => p.id == id);
+
+  if (item) {
+
+    item.qtd++;
+
+  } else {
+
+    carrinho.push({
+      id,
+      qtd: 1
+    });
+
+  }
+
+  salvarCarrinho();
+
+  atualizarBadge();
+
+  alert("Produto adicionado 🛒");
+
+}
+
+/* ================= MODAL ================= */
+function abrirModal(id) {
+
+  const p =
+    produtosGlobal.find(x => x.id == id);
+
+  if (!p) return;
+
+  modal.innerHTML = `
+
+    <div class="modal-content">
+
+      <span class="close">&times;</span>
+
+      <img src="${p.imagem}" />
+
+      <h2>${p.nome}</h2>
+
+      <p class="preco">
+
+        ${
+          p.desconto
+            ? `<span class="old">
+                R$ ${formatarPreco(p.preco)}
+              </span>`
+            : ""
+        }
+
+        R$ ${formatarPreco(
+          p.precoFinal || p.preco
+        )}
+
+      </p>
+
+      <button
+        class="buy-modal"
+        data-id="${p.id}"
+      >
+        Comprar 🛒
+      </button>
+
+    </div>
+
+  `;
+
+  modal.style.display = "flex";
+
+}
+
+function fecharModal() {
+
+  modal.style.display = "none";
+
+}
+
+/* ================= MODAL EVENTS ================= */
+document.addEventListener("keydown", e => {
+
+  if (e.key === "Escape") {
+
+    fecharModal();
+
+  }
+
+});
+
+modal.addEventListener("click", e => {
+
+  if (e.target === modal) {
+
+    fecharModal();
+
+  }
+
+});
+
+/* ================= CARD ================= */
+function criarCard(p) {
+
+  return `
+
+    <div class="card">
+
+      ${
+        p.selo
+          ? `<span class="badge">${p.selo}</span>`
+          : ""
+      }
+
+      <div class="img-box">
+
+        <img
+          src="${p.imagem}"
+          alt="${p.nome}"
+        >
+
+        <div class="overlay">
+
+          <button
+            class="view-btn"
+            data-id="${p.id}"
+          >
+            <i class="fa-solid fa-eye"></i>
+          </button>
+
+        </div>
+
+      </div>
+
+      <h3>${p.nome}</h3>
+
+      <p class="preco">
+
+        ${
+          p.desconto
+            ? `<span class="old">
+                R$ ${formatarPreco(p.preco)}
+              </span>`
+            : ""
+        }
+
+        R$ ${formatarPreco(
+          p.precoFinal || p.preco
+        )}
+
+      </p>
+
+      <button
+        class="buy-btn"
+        data-id="${p.id}"
+      >
+        Comprar
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+/* ================= RENDER ================= */
+function renderProdutos() {
+
+  document
+    .querySelectorAll(".grid-produtos")
+    .forEach(g => g.innerHTML = "");
+
+  const termo =
+    searchInput.value.toLowerCase();
+
+  produtosGlobal
+
+    .filter(p => p.ativo !== false)
+
+    .filter(p =>
+      p.nome.toLowerCase().includes(termo)
+    )
+
+    .sort((a, b) => b.destaque - a.destaque)
+
+    .forEach(p => {
+
+      const section =
+        document.querySelector(
+          `#${p.categoria} .grid-produtos`
+        );
+
+      if (!section) return;
+
+      section.innerHTML += criarCard(p);
+
+    });
+
+}
+
+/* ================= CLICK GLOBAL ================= */
+document.addEventListener("click", e => {
+
+  /* OLHINHO */
+  if (e.target.closest(".view-btn")) {
+
+    const id =
+      e.target.closest(".view-btn").dataset.id;
+
+    abrirModal(id);
+
+  }
+
+  /* FECHAR MODAL */
+  if (e.target.classList.contains("close")) {
+
+    fecharModal();
+
+  }
+
+  /* COMPRAR */
+  if (e.target.closest(".buy-btn")) {
+
+    const id =
+      e.target.closest(".buy-btn").dataset.id;
+
+    adicionarCarrinho(id);
+
+  }
+
+  /* COMPRAR MODAL */
+  if (e.target.closest(".buy-modal")) {
+
+    const id =
+      e.target.closest(".buy-modal").dataset.id;
+
+    adicionarCarrinho(id);
+
+    fecharModal();
+
+  }
+
+});
+
+/* ================= BUSCA ================= */
+searchInput.addEventListener(
+  "input",
+  renderProdutos
+);
+
+/* ================= LOAD ================= */
+async function carregarProdutos() {
+
+  loading.style.display = "flex";
+
+  try {
+
+    const res = await fetch(API);
+
+    produtosGlobal = await res.json();
+
+    renderProdutos();
+
+    atualizarBadge();
+
+  } catch (err) {
+
+    console.error(err);
+
+    document
+      .querySelectorAll(".grid-produtos")
+      .forEach(g => {
+
+        g.innerHTML = `
+          <p style="color:red">
+            Erro ao carregar produtos 😢
+          </p>
+        `;
+
+      });
+
+  } finally {
+
+    loading.style.display = "none";
+
+  }
+
+}
+
+/* ================= INIT ================= */
+carregarProdutos();
+
+
+
+
+/* ================= USUARIO ================= */
+
+const usuario =
+JSON.parse(
+  localStorage.getItem("usuario")
+);
+
+/* ELEMENTOS */
+const loginLink =
+document.getElementById("loginLink");
+
+const userNome =
+document.getElementById("userNome");
+
+const logoutBtn =
+document.getElementById("logoutBtn");
+
+/* LOGADO */
+if(usuario){
+
+  loginLink.style.display =
+  "none";
+
+  userNome.innerHTML =
+  `👋 ${usuario.nome}`;
+
+}
+
+/* NÃO LOGADO */
+else{
+
+  logoutBtn.style.display =
+  "none";
+
+}
+
+/* LOGOUT */
+logoutBtn?.addEventListener(
+  "click",
+  () => {
+
+    localStorage.removeItem(
+      "usuario"
+    );
+
+    location.reload();
+
+});
+
+
+
+</script>
+<!-- ================= FOOTER PREMIUM ================= -->
+<footer class="footer">
+
+  <!-- EFEITOS -->
+  <div class="footer-glow glow-1"></div>
+  <div class="footer-glow glow-2"></div>
+
+  <!-- TOPO -->
+  <div class="footer-top">
+
+    <!-- MARCA -->
+    <div class="footer-brand">
+
+      <div class="footer-logo">
+
+        <img src="neo.png" alt="NeoMind">
+
+        <span>NeoMind</span>
+
+      </div>
+
+      <p>
+        Sistemas inteligentes, automações avançadas,
+        dashboards premium e soluções digitais
+        criadas para empresas modernas.
+      </p>
+
+      <!-- REDES -->
+      <div class="footer-socials">
+
+        <a href="#">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="#">
+          <i class="fa-brands fa-discord"></i>
+        </a>
+
+        <a href="#">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <a href="#">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- LINKS -->
+    <div class="footer-links">
+
+      <h3>Navegação</h3>
+
+      <a href="index.html">Home</a>
+      <a href="swot.html">SWOT</a>
+      <a href="esg.html">Esg</a>
+      <a href="loja.html">Loja</a>
+      <a href="sobre.html">Sobre Nós</a>
+
+    </div>
+
+    <!-- SISTEMAS -->
+    <div class="footer-links">
+
+      <h3>Sistemas</h3>
+
+      <a href="#">Dashboard IA</a>
+      <a href="#">Analytics Pro</a>
+      <a href="#">Infraestrutura Cloud</a>
+      <a href="#">Automação Premium</a>
+      <a href="#">NeoMind Shield</a>
+
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="footer-news">
+
+      <h3>Receba novidades</h3>
+
+      <p>
+        Entre para a comunidade NeoMind
+        e receba atualizações exclusivas.
+      </p>
+
+      <div class="newsletter-box">
+
+        <input
+        type="email"
+        placeholder="Seu e-mail"
+        >
+
+        <button>
+          Entrar
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- LINHA -->
+  <div class="footer-line"></div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+
+    <p>
+      © 2026 NeoMind Studio — Todos os direitos reservados.
+    </p>
+
+    <div class="payments">
+
+      <i class="fa-brands fa-pix"></i>
+      <i class="fa-brands fa-cc-visa"></i>
+      <i class="fa-brands fa-cc-mastercard"></i>
+      <i class="fa-brands fa-paypal"></i>
+
+    </div>
+
+  </div>
+
+</footer>
+</body>
+</html>
